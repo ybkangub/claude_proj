@@ -162,6 +162,19 @@ def position_size(account: float, entry: float, stop: float, risk_pct: float = 0
             "손절 시 실제 손실": qty * per_share_risk}
 
 
+def vol_size(account: float, asset_vol: float, target_vol: float = 0.12, max_w: float = 1.0) -> dict:
+    """
+    변동성 타기팅 사이징: '이 종목이 연 asset_vol만큼 흔들리니,
+    내 계좌가 연 target_vol만큼만 흔들리도록' 투입 비중을 정한다.
+      비중 = 목표변동성 ÷ 종목변동성   (최대 max_w, 빚내서 투자 안 함)
+    """
+    if asset_vol <= 0:
+        raise ValueError("변동성은 0보다 커야 합니다.")
+    w = min(max_w, target_vol / asset_vol)
+    return {"계좌": account, "종목 연변동성": asset_vol, "목표 연변동성": target_vol,
+            "투입 비중": w, "투입금액": account * w, "나머지 현금": account * (1 - w)}
+
+
 # ─────────────────────────────────────────────────────────────
 # 실행
 # ─────────────────────────────────────────────────────────────

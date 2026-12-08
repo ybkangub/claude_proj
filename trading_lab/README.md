@@ -3,6 +3,8 @@
 > 이 문서는 학생에게 설명하듯 쉬운 말로 썼습니다.
 > 숫자는 모두 `python3 trading_lab/lab.py`를 실행해서 실제 데이터로 계산했습니다(2026-12-08 기준).
 > **투자 권유가 아니라 공부용 자료입니다.**
+>
+> 전략 ③(추세+변동성 타기팅)만 따로 깊이 검증한 결과는 **[VOL_TARGET.md](VOL_TARGET.md)** 에 있습니다.
 
 ---
 
@@ -176,9 +178,10 @@ python3 trading_lab/sizing.py 10000000 70000 65000 1   # 포지션 사이징 계
 | 파일 | 내용 |
 |---|---|
 | `lab.py` | 데이터 준비 → 백테스트 → 검증 → 신호까지 전부 |
-| `sizing.py` | 1% 규칙 수량 계산기 |
+| `vol_target_lab.py` | 전략 ③ 심층 검증 (144개 조합, 기간별·위기별 분석) → [VOL_TARGET.md](VOL_TARGET.md) |
+| `sizing.py` | 1% 규칙 수량 계산기 + 변동성 사이징 (`sizing.py vol ...`) |
 | `journal_template.csv` | 매매일지 양식 |
 | `data/sp500_shiller_monthly.csv` | Robert Shiller S&P 500 데이터 ([datasets/s-and-p-500](https://github.com/datasets/s-and-p-500), 공개 데이터) |
-| `output/` | 차트 4장, `results.json`, `tables.md` |
+| `output/` | 차트 4장, `results.json`, `tables.md` (전략 ③ 결과는 `output/vol_target/`) |
 
 매달 말 새 데이터 파일로 바꾸고 `lab.py`를 다시 돌리면 3부의 "오늘의 신호"가 갱신됩니다.
